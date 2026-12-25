@@ -109,7 +109,8 @@ function encode(){
     const ch = message[i];
     const c = ch.charCodeAt(0);
     //if character is in permitted range
-    if((c >= 32 && c <= 126) || (c >= 241 && c <= 255)){
+    //if((c >= 32 && c <= 126) || (c >= 241 && c <= 255)){
+    if(c >= 0 && c <= 255){
       //add character to clean string
       cleanMessage += ch;
       //add character as 8 bits to bits array starting with MSB
@@ -157,7 +158,7 @@ function encode(){
   
   const maxCapacity = data.length * 3 / 4 - 1;
   if(cleanMessage.length > maxCapacity) alertMessage += "\n\nYour" + (chRemoved ? " cleaned " : " ") + "message had " + cleanMessage.length + " characters. But the image only had the capacity to encode the first " + maxCapacity + " characters. The last " + (cleanMessage.length - maxCapacity) + " characters were not encoded.";
-  else alertMessage += "\n\nAll " + cleanMessage.length + " characters from your " + (chRemoved ? "cleaned" : "") + " message were encoded in the image.";
+  else alertMessage += "\n\nAll " + cleanMessage.length + " characters from your" + (chRemoved ? " cleaned " : " ") + "message were encoded in the image.";
   
   alert(alertMessage);
 }
