@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Steganography</title>
+<link rel="stylesheet" href="f.css">
+</head>
+<body>
+  
+  <div class="top-row">
+    <div class="button-row">
+      <label class="btn-like" id="reloadBtn">Reload web page</label>
+      <label class="btn-like" id="fileBtn">
+        Open PNG file
+        <input type="file" id="fileInput" accept="image/png" hidden>
+      </label>
+      <label class="btn-like" id="encodeBtn" style="display:none;">Encode</label>
+      <label class="btn-like" id="saveBtn" style="display:none;">Save modified PNG</label>
+      <label class="text" id="charCounter"></label>
+    </div>
+    <textarea id="message" placeholder="(message)" disabled></textarea>
+  </div>
+
+  <div class="image-row">
+    <div class="image-panel">
+      <img id="original">
+    </div>
+    <div class="image-panel">
+      <img id="modified">
+    </div>
+  </div>
+
+  <script src="f.js"></script>
+</body>
+</html>
